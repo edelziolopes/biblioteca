@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(rmdir /S /Q \"C:biblioteca\")",
+      "Bash(rmdir /S /Q \"C:bibliotecadata\")",
+      "Bash(rmdir /S /Q \"C:bibliotecauploads\")"
+    ]
+  }
+}

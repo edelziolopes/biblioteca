@@ -1,0 +1,28 @@
+# Hostinger Shared Hosting Configuration
+DirectoryIndex index.php
+
+# PHP Settings
+php_value upload_max_filesize 5M
+php_value post_max_size 8M
+php_value max_execution_time 60
+
+# Security
+<FilesMatch "\.(db|sqlite)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Redirect www to non-www (adjust domain)
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+</IfModule>
+
+# Block direct access to data folder
+<IfModule mod_rewrite.c>
+    RewriteRule ^data/ - [F,L]
+</IfModule>
+
+# Error pages
+# ErrorDocument 404 /index.php
